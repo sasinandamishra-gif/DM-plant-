@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DM Tank Consumption Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #007991, #78ffd6);
+    text-align: center;
+    padding: 20px;
+}
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: auto;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+input {
+    width: 90%;
+    padding: 8px;
+    margin: 10px 0;
+    font-size: 16px;
+}
+button {
+    background: #007991;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+button:hover {
+    background: #005f73;
+}
+.result {
+    font-size: 18px;
+    margin-top: 15px;
+    font-weight: bold;
+    color: green;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>DM Tank Consumption Calculator</h2>
+
+<input type="number" id="capacity" placeholder="Tank Capacity (KL)">
+<input type="number" id="initial" placeholder="Initial Level (KL)">
+<input type="number" id="final" placeholder="Final Level (KL)">
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    var capacity = parseFloat(document.getElementById("capacity").value);
+    var initial = parseFloat(document.getElementById("initial").value);
+    var final = parseFloat(document.getElementById("final").value);
+
+    if (isNaN(initial) || isNaN(final)) {
+        document.getElementById("result").innerHTML = "Please enter valid values!";
+        return;
+    }
+
+    var consumption = initial - final;
+
+    if (consumption < 0) {
+        consumption = capacity - final + initial;
+    }
+
+    document.getElementById("result").innerHTML =
+        "Total Consumption = " + consumption.toFixed(2) + " KL";
+}
+</script>
+
+</body>
+</html>
